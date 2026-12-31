@@ -11,6 +11,7 @@ RUN uv sync --locked --no-dev --extra dashboard --no-install-project
 COPY src src
 COPY configs configs
 COPY data/raw data/raw
+COPY data/external data/external
 COPY app app
 COPY .streamlit .streamlit
 RUN uv sync --locked --no-dev --extra dashboard

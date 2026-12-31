@@ -409,5 +409,44 @@
         "high": 16368.7536
       }
     }
+  },
+  "source_check": {
+    "WomenClothing": {
+      "correlation": 0.9273,
+      "ratio": 0.9587,
+      "ratio_low": 0.728,
+      "ratio_high": 1.1592,
+      "same_series": false
+    },
+    "MenClothing": {
+      "correlation": 0.9986,
+      "ratio": 1.0245,
+      "ratio_low": 0.995,
+      "ratio_high": 1.0334,
+      "same_series": true,
+      "forecast_year": {
+        "wape": 0.0441,
+        "baseline_wape": 0.0494,
+        "total_error": 0.0231,
+        "baseline_total_error": -0.0441,
+        "months": 12,
+        "range_coverage": 0.9167
+      }
+    },
+    "OtherClothing": {
+      "correlation": 0.9997,
+      "ratio": 1.0893,
+      "ratio_low": 1.0763,
+      "ratio_high": 1.095,
+      "same_series": true,
+      "forecast_year": {
+        "wape": 0.0744,
+        "baseline_wape": 0.074,
+        "total_error": -0.0003,
+        "baseline_total_error": -0.0659,
+        "months": 11,
+        "range_coverage": 0.6667
+      }
+    }
   }
 }

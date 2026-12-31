@@ -2,7 +2,9 @@
 
 Forecasts twelve months of clothing sales for three categories, with a tested range around each number, so a planner can set budgets and size stock.
 
-**Result:** on 2013, a year not used to choose the model, the average error is **4.3% of sales**. Repeating last year's sales is off by 6.4%.
+**Result:** a simple growth formula won against eight other models. Its average monthly error on 2013 was **4.3% of sales**, against 6.4% for repeating last year. On real 2014 figures, found after the forecast was finished, it got the **yearly totals within 1% and 3%**, but its monthly errors were **about the same** as repeating last year.
+
+**About the data:** this is a Kaggle competition file labelled as Walmart sales. Two of its three categories match US Census sales for *all* American clothing stores, so it should not be read as Walmart's own sales. [See the evidence](#where-the-data-really-comes-from).
 
 ![Sales history and 2014 forecast](reports/figures/forecast.png)
 
@@ -12,7 +14,7 @@ A clothing buyer commits to stock and budget months ahead. Ordering too little l
 
 | Question | Answer from the data |
 | --- | --- |
-| How much will each category sell in 2014? | Women $46.2M, men $9.3M, other $15.6M |
+| How much will each category sell in 2014? | Women $46.2M, men $9.3M, other $15.6M, in the units the file states |
 | How sure is that? | Women: likely between $44.1M and $48.4M |
 | When is the peak? | December, at 1.4 to 1.5 times an average month in every category |
 | Do the economy, weather or Easter help the forecast? | No clear gain with five years of data |
@@ -64,7 +66,28 @@ Two decisions followed a first look at 2013, so it is not a perfectly untouched 
 - The chosen formula was added after small boosted trees turned out to be nearly the same thing. It then won on 2011 and 2012 alone.
 - The first version of the 80% range held only 54% of the 2013 values, so a more cautious method replaced it.
 
-Real 2014 sales would be the next fair test.
+### The clean test: real 2014 figures
+
+The Census figures for 2014 were only looked at after the forecast was committed, and no model or setting was changed afterwards. They cover the two categories that match the Census. Errors for "Other" leave out October, which has no 2013 value to repeat.
+
+| Category | Monthly error | Repeating last year | Yearly total | Repeating last year | Months inside the 80% range |
+| --- | --- | --- | --- | --- | --- |
+| Men | 4.4% | 4.9% | +2.3% | -4.4% | 92% |
+| Other | 7.4% | 7.4% | 0.0% | -6.6% | 67% |
+
+The average growth rate was about right for the year, but growth was uneven. Other clothing ranged from 3% below to 25% above the year before, month by month. So the forecast suits yearly budgets better than single months, and its range was too narrow for this category.
+
+## Where the data really comes from
+
+| Category | Correlation with Census sales, 2009 to 2013 | File value divided by Census value |
+| --- | --- | --- |
+| Men | 0.9986 | 0.99 to 1.03 |
+| Other | 0.9997 | 1.08 to 1.09 |
+| Women | 0.9273 | 0.73 to 1.16 |
+
+The men's and other categories are almost certainly the Census series for men's clothing stores and other clothing stores across the United States. The Census reports them in **million** dollars, while the file says thousand. The women's category is related to its Census series but does not match it, and the files do not explain why.
+
+The method is unaffected, but the amounts describe a national market, not one retailer.
 
 ## How it works
 
@@ -161,6 +184,7 @@ month,category,forecast,low,high
 app/dashboard.py          Streamlit dashboard
 configs/default.toml      dates and settings
 data/raw/                 the competition files, unchanged
+data/external/            US Census sales, used only for the checks above
 notebooks/original/       the first version, kept as a record
 reports/                  findings, forecasts and figures, written by the pipeline
 src/walmart_forecast/
@@ -170,6 +194,7 @@ src/walmart_forecast/
   evaluation.py           rolling backtests and scores
   intervals.py            forecast ranges
   analysis.py             seasonality, growth and driver tests
+  source_check.py         comparison with the Census, and the 2014 test
   pipeline.py             the full run, saving and loading the model
   report.py, plots.py     findings and figures
 tests/                    unit, leakage, end-to-end and dashboard tests
@@ -191,9 +216,9 @@ There is no deep learning, because 60 months are too few. There is no prediction
 - **Totals only.** The data has no stores, products, prices or promotions, so it cannot guide a single store's orders.
 - **Few years.** One test year and five years of history cannot settle which of the top models is best.
 - **One growth rate for every category.** If one category breaks from its past, the forecast will lag.
-- **The source is a competition dataset.** The files do not say how the sales were collected, so do not read them as Walmart's published results.
+- **Not Walmart's own sales.** Two categories match national Census figures, and the origin of the third is unknown.
 
-**Next steps:** score the forecast on real 2014 sales, and add promotion plans if they become available, since those are known in advance.
+**Next step:** rebuild on the full Census series, which has a longer history. That would give more clean test years and a women's category with a known source.
 
 ## Author
 

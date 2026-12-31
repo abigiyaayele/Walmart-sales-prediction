@@ -2,6 +2,7 @@
 
 [paths]
 raw = "data/raw"
+external = "data/external"
 processed = "data/processed"
 artifacts = "artifacts"
 reports = "reports"
