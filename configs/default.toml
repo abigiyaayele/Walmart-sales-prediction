@@ -1,0 +1,19 @@
+# Every date and setting that changes a result lives here.
+
+[paths]
+raw = "data/raw"
+processed = "data/processed"
+artifacts = "artifacts"
+reports = "reports"
+
+[backtest]
+horizon = 12               # months ahead, the length of the 2014 plan
+min_train_months = 24      # two full years, the least that shows a yearly pattern
+selection_end = "2012-12"  # models are compared only on months up to here
+test_year = 2013           # scored once, after the model is chosen
+
+[intervals]
+coverage = 0.80
+
+[model]
+seed = 42
