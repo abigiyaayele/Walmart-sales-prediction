@@ -169,6 +169,10 @@ def accuracy(results: dict[str, Any], category: str) -> None:
 def main() -> None:
     st.set_page_config(page_title="Clothing sales forecast", layout="wide")
     st.title("Clothing sales forecast")
+    st.caption(
+        "Amounts are as labelled in the Kaggle file. Two of its categories match US Census sales "
+        "for the whole country, so do not read them as Walmart's own sales."
+    )
     path = CONFIG.artifacts / MODEL_FILE
     if not path.exists():
         st.error("There is no trained model yet. Run `make pipeline`, then reload this page.")
