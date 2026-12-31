@@ -58,11 +58,11 @@ The 80% range held 94% of the 35 real values in 2013. Over 13 forecast dates, ea
 
 Each category compared with US Census sales of all clothing stores of that kind, 2009 to 2013. Census reports in million dollars, while the competition file says thousand. Where the ratio is almost constant, the two are the same series, and Census sales for 2014 can score the forecast. No model or setting was changed after seeing them.
 
-| Category | Correlation | Ratio to Census | 2014 WAPE | Baseline WAPE | Held by range |
-| --- | --- | --- | --- | --- | --- |
-| Women | 0.9273 | 0.73 to 1.16 | not comparable | not comparable | not comparable |
-| Men | 0.9986 | 0.99 to 1.03 | 4.4% | 4.9% | 92% |
-| Other | 0.9997 | 1.08 to 1.09 | 7.4% | 7.4% | 67% |
+| Category | Correlation | Ratio to Census | 2014 WAPE | Baseline WAPE | Year total | Baseline year total | Held by range |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Women | 0.9273 | 0.73 to 1.16 | n/a | n/a | n/a | n/a | n/a |
+| Men | 0.9986 | 0.99 to 1.03 | 4.4% | 4.9% | +2.3% | -4.4% | 92% |
+| Other | 0.9997 | 1.08 to 1.09 | 7.4% | 7.4% | -0.0% | -6.6% | 67% |
 
 ## Growth on the year before, using months known in both years
 

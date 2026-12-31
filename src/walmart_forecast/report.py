@@ -109,15 +109,22 @@ def _source(check: dict[str, Any]) -> str:
     rows = []
     for category, own in check.items():
         year = own.get("forecast_year")
-        scores = (
-            [f"{year['wape']:.1%}", f"{year['baseline_wape']:.1%}", f"{year['range_coverage']:.0%}"]
+        year_scores = (
+            [
+                f"{year['wape']:.1%}",
+                f"{year['baseline_wape']:.1%}",
+                f"{year['total_error']:+.1%}",
+                f"{year['baseline_total_error']:+.1%}",
+                f"{year['range_coverage']:.0%}",
+            ]
             if year
-            else ["not comparable"] * 3
+            else ["n/a"] * 5
         )
         ratio = f"{own['ratio_low']:.2f} to {own['ratio_high']:.2f}"
-        rows.append([NAMES[category], f"{own['correlation']:.4f}", ratio, *scores])
+        rows.append([NAMES[category], f"{own['correlation']:.4f}", ratio, *year_scores])
     header = ["Category", "Correlation", "Ratio to Census"]
-    return _table([*header, "2014 WAPE", "Baseline WAPE", "Held by range"], rows)
+    scores = ["2014 WAPE", "Baseline WAPE", "Year total", "Baseline year total", "Held by range"]
+    return _table([*header, *scores], rows)
 
 
 def render(results: dict[str, Any], quarterly: pd.DataFrame) -> str:

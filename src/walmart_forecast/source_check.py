@@ -71,9 +71,13 @@ def score_forecast(
     # Months with no sales a year earlier are left out of both scores.
     repeated = sales[category].reindex(months - 12).to_numpy()
     comparable = ~np.isnan(repeated)
+    own = score(rows[comparable])
+    baseline = score(rows.assign(forecast=repeated)[comparable])
     return {
-        "wape": score(rows[comparable])["wape"],
-        "baseline_wape": score(rows.assign(forecast=repeated)[comparable])["wape"],
+        "wape": own["wape"],
+        "baseline_wape": baseline["wape"],
+        "total_error": own["bias"],
+        "baseline_total_error": baseline["bias"],
         "months": int(comparable.sum()),
         "range_coverage": coverage_of(rows),
     }

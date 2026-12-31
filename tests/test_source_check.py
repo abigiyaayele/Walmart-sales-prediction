@@ -30,6 +30,7 @@ def test_a_perfect_forecast_scores_zero_whatever_the_scale():
     monthly = monthly.assign(low=forecast * 0.9, high=forecast * 1.1)
     result = score_forecast(monthly, sales, census, "a")
     assert result["wape"] == pytest.approx(0)
+    assert result["total_error"] == pytest.approx(0)
     assert result["baseline_wape"] > 0.05
     assert result["range_coverage"] == 1
 
