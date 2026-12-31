@@ -17,7 +17,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
-      - run: uv sync --locked
+      - run: uv sync --locked --extra dashboard
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
@@ -36,3 +36,17 @@ jobs:
       - run: uv run --no-dev walmart-forecast forecast --months 3
       - name: The committed forecasts and findings match a fresh run
         run: git diff --exit-code -- reports/findings.md reports/forecast_monthly.csv reports/forecast_quarterly.csv
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag walmart-forecast .
+      - run: docker run --detach --publish 8501:8501 --name dashboard walmart-forecast
+      - name: The dashboard answers
+        run: curl --fail --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8501/_stcore/health
+      - name: The image can also forecast
+        run: docker run --rm walmart-forecast walmart-forecast forecast --months 1
+      - if: failure()
+        run: docker logs dashboard
