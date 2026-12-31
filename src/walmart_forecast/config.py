@@ -14,6 +14,7 @@ DEFAULT_CONFIG = Path("configs/default.toml")
 @dataclass(frozen=True)
 class Config:
     raw: Path
+    external: Path
     processed: Path
     artifacts: Path
     reports: Path
@@ -43,7 +44,7 @@ def load_config(path: Path = DEFAULT_CONFIG) -> Config:
     return Config(
         **{
             name: root / values["paths"][name]
-            for name in ("raw", "processed", "artifacts", "reports")
+            for name in ("raw", "external", "processed", "artifacts", "reports")
         },
         horizon=backtest["horizon"],
         min_train_months=backtest["min_train_months"],

@@ -11,7 +11,7 @@ from typing import Any
 import joblib
 import pandas as pd
 
-from walmart_forecast import analysis, plots, report
+from walmart_forecast import analysis, plots, report, source_check
 from walmart_forecast.config import Config
 from walmart_forecast.data import CATEGORIES, SALES_COLUMN, Dataset, load_dataset, outliers
 from walmart_forecast.evaluation import backtest, compare_with_baseline, score, selection_origins
@@ -254,6 +254,10 @@ def run(config: Config) -> dict[str, Any]:
             for row in yearly.itertuples()
         },
     }
+
+    # Runs last on purpose: nothing above may depend on real sales from the forecast year.
+    census = config.external / "census_clothing_stores.csv"
+    results["source_check"] = source_check.check(data.sales, monthly, census)
 
     results = _rounded(results)
     reports = config.reports

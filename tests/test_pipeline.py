@@ -105,7 +105,10 @@ def config_file(local, folder):
     text = "\n".join(
         [
             "[paths]",
-            *(f'{n} = "{getattr(local, n)}"' for n in ("raw", "processed", "artifacts", "reports")),
+            *(
+                f'{n} = "{getattr(local, n)}"'
+                for n in ("raw", "external", "processed", "artifacts", "reports")
+            ),
             "[backtest]",
             "horizon = 12",
             "min_train_months = 24",

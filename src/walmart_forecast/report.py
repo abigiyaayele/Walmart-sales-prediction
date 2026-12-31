@@ -105,6 +105,21 @@ def _drivers(links: list[dict[str, Any]]) -> str:
     return _table(["Driver", "Levels", "Change on a year earlier", "Adjusted p (change)"], rows)
 
 
+def _source(check: dict[str, Any]) -> str:
+    rows = []
+    for category, own in check.items():
+        year = own.get("forecast_year")
+        scores = (
+            [f"{year['wape']:.1%}", f"{year['baseline_wape']:.1%}", f"{year['range_coverage']:.0%}"]
+            if year
+            else ["not comparable"] * 3
+        )
+        ratio = f"{own['ratio_low']:.2f} to {own['ratio_high']:.2f}"
+        rows.append([NAMES[category], f"{own['correlation']:.4f}", ratio, *scores])
+    header = ["Category", "Correlation", "Ratio to Census"]
+    return _table([*header, "2014 WAPE", "Baseline WAPE", "Held by range"], rows)
+
+
 def render(results: dict[str, Any], quarterly: pd.DataFrame) -> str:
     found, test = results["analysis"], results["test"]
     chosen, year = results["chosen"]["model"], test["year"]
@@ -153,6 +168,15 @@ of past errors are too few to justify tight ones.
 ## Forecast by quarter, with {results["forecast"]["coverage"]:.0%} ranges
 
 {_quarters(results, quarterly)}
+
+## Where the data comes from, and a real test on 2014
+
+Each category compared with US Census sales of all clothing stores of that kind, 2009 to 2013. \
+Census reports in million dollars, while the competition file says thousand. Where the ratio is \
+almost constant, the two are the same series, and Census sales for 2014 can score the forecast. \
+No model or setting was changed after seeing them.
+
+{_source(results["source_check"])}
 
 ## Growth on the year before, using months known in both years
 
